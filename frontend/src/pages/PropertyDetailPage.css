@@ -1,0 +1,226 @@
+/**
+ * Property Detail Page Styles
+ */
+
+.back-link {
+  display: inline-block;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-lg);
+  transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--color-text-primary);
+}
+
+.property-detail-header {
+  margin-bottom: var(--space-xl);
+}
+
+.property-detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.property-detail-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.property-edit-input {
+  font-size: 1.5rem;
+  font-weight: 600;
+  flex: 1;
+  min-width: 200px;
+}
+
+.property-detail-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.property-detail-address {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  margin-top: var(--space-sm);
+}
+
+.property-detail-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .property-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.property-detail-description {
+  color: var(--color-text-secondary);
+  margin-top: var(--space-md);
+  line-height: 1.6;
+}
+
+.property-detail-meta {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.meta-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.meta-label {
+  color: var(--color-text-muted);
+}
+
+.meta-value {
+  color: var(--color-text-primary);
+}
+
+/* Assigned Users */
+.assigned-users-list {
+  list-style: none;
+  margin-top: var(--space-md);
+}
+
+.assigned-user-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.assigned-user-item:last-child {
+  border-bottom: none;
+}
+
+.assigned-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.assigned-user-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.assigned-user-email {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.assigned-user-mobile {
+  font-size: 0.75rem;
+  color: var(--color-accent-primary);
+  margin-top: 2px;
+}
+
+.assigned-user-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Assign Manager Form */
+.assign-manager-form {
+  background-color: var(--color-bg-tertiary);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.assign-manager-form .form-group {
+  gap: var(--space-xs);
+}
+
+.assign-manager-form .form-input {
+  font-size: 0.875rem;
+}
+
+/* Owner Section */
+.owner-section {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.owner-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.owner-info .assigned-user-name {
+  font-weight: 600;
+}
+
+.owner-info .assigned-user-email {
+  color: var(--color-text-secondary);
+}
+
+/* Access Info Panel */
+.access-info {
+  background-color: var(--color-bg-tertiary);
+}
+
+.access-info h4 {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-md);
+}
+
+.access-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.access-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.access-info-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.access-status {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.access-status.yes {
+  color: var(--color-success);
+}
+
+.access-status.no {
+  color: var(--color-error);
+}
+
+.access-info-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}

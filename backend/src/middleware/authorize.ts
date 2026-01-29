@@ -1,27 +1,10 @@
-/**
- * Authorization Middleware
- * 
- * Implements the three layers of access control:
- * 1. Role-based: Does the user have the required role?
- * 2. Permission-based: Does the user's role grant this permission?
- * 3. Ownership-based: Does the user have access to this specific resource?
- * 
- * IMPORTANT: These middleware functions assume requireAuth has already run.
- * They will fail if req.user is not present.
- */
 
 import { Request, Response, NextFunction } from 'express';
 import { Types } from 'mongoose';
 import { Role, ROLES, Permission, roleHasPermission } from '../permissions';
 import { PropertyUser } from '../models';
 
-/**
- * Check if user is Super Admin
- * 
- * Super Admin bypasses OWNERSHIP checks (can manage any property)
- * but does NOT bypass PERMISSION checks (can't create properties).
- * This is a helper used by other middleware.
- */
+
 function isSuperAdmin(req: Request): boolean {
   return req.user?.role === ROLES.SUPER_ADMIN;
 }

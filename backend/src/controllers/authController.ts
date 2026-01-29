@@ -1,24 +1,9 @@
-/**
- * Authentication Controller
- * 
- * Handles user authentication operations.
- * Note: Authorization logic is handled by middleware, not here.
- */
-
 import { Request, Response } from 'express';
 import { User } from '../models';
 import { generateToken } from '../utils/jwt';
 import { getPermissionsForRole } from '../permissions';
 import { Types } from 'mongoose';
 
-/**
- * Login Handler
- * 
- * POST /api/auth/login
- * Body: { email, password }
- * 
- * Returns JWT token and user info on successful login.
- */
 export async function login(req: Request, res: Response): Promise<void> {
   try {
     const { email, password } = req.body;
@@ -85,14 +70,6 @@ export async function login(req: Request, res: Response): Promise<void> {
   }
 }
 
-/**
- * Get Current User Handler
- * 
- * GET /api/auth/me
- * 
- * Returns the currently authenticated user's info.
- * Requires authentication (use requireAuth middleware).
- */
 export async function getCurrentUser(req: Request, res: Response): Promise<void> {
   try {
     // User is attached by requireAuth middleware
@@ -127,19 +104,10 @@ export async function getCurrentUser(req: Request, res: Response): Promise<void>
   }
 }
 
-/**
- * Register Handler (Admin only - for seeding/testing)
- * 
- * POST /api/auth/register
- * Body: { email, password, name, role }
- * 
- * Creates a new user. In production, this might be restricted to admins.
- */
 export async function register(req: Request, res: Response): Promise<void> {
   try {
     const { email, password, name, role } = req.body;
     
-    // Validate required fields
     if (!email || !password || !name) {
       res.status(400).json({
         success: false,

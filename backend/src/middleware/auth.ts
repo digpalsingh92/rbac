@@ -1,27 +1,8 @@
-/**
- * Authentication Middleware
- * 
- * Verifies JWT tokens and attaches user to request.
- * This is the foundation for all authorization checks.
- */
-
 import { Request, Response, NextFunction } from 'express';
 import { User } from '../models';
 import { extractTokenFromHeader, verifyToken } from '../utils/jwt';
 import { Types } from 'mongoose';
 
-/**
- * requireAuth Middleware
- * 
- * Ensures the request has a valid JWT token and attaches the user to req.user.
- * All protected routes should use this middleware first.
- * 
- * Flow:
- * 1. Extract token from Authorization header
- * 2. Verify token is valid and not expired
- * 3. Fetch user from database
- * 4. Attach user to request
- */
 export async function requireAuth(
   req: Request,
   res: Response,

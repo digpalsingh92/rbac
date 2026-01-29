@@ -1,10 +1,3 @@
-/**
- * User Model
- * 
- * Represents a user in the system with authentication and role information.
- * Users can be Super Admin, Owner, or Manager based on their role.
- */
-
 import mongoose, { Document, Schema, Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { Role, ROLES } from '../permissions';

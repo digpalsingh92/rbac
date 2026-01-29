@@ -24,9 +24,6 @@ export const config = {
   
   // CORS settings
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3000',
-  
-  // Encryption key for API payload encryption (32 characters for AES-256)
-  encryptionKey: process.env.ENCRYPTION_KEY || 'rbac-demo-secret-key-32-chars!!',
 };
 
 // Validate required configuration in production

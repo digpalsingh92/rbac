@@ -1,12 +1,3 @@
-/**
- * Role Definitions and Permission Mapping
- * 
- * This file defines:
- * 1. Available roles in the system
- * 2. Which permissions each role has
- * 
- * The mapping is centralized here for easy maintenance and auditing.
- */
 
 import { PERMISSIONS, Permission, ALL_PERMISSIONS } from './constants';
 

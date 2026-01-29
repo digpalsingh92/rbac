@@ -1,9 +1,3 @@
-/**
- * Property Detail Page
- * 
- * Shows detailed information about a property.
- * Displays different actions based on user permissions and ownership.
- */
 
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
@@ -23,7 +17,7 @@ export function PropertyDetailPage() {
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
-  
+
   // Editing state
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState({ name: '', address: '', description: '' });
@@ -57,17 +51,11 @@ export function PropertyDetailPage() {
     fetchProperty();
   }, [id]);
   
-  /**
-   * Check if current user is the owner of this property
-   */
   const isOwner = () => {
     if (hasRole(ROLES.SUPER_ADMIN)) return true;
     return property?.owner?._id === user?.id;
   };
   
-  /**
-   * Handle property deletion
-   */
   const handleDelete = async () => {
     if (!window.confirm('Are you sure you want to delete this property?')) {
       return;
@@ -85,9 +73,6 @@ export function PropertyDetailPage() {
     }
   };
   
-  /**
-   * Handle property update
-   */
   const handleSave = async () => {
     setIsSaving(true);
     setActionError('');
@@ -103,9 +88,6 @@ export function PropertyDetailPage() {
     }
   };
   
-  /**
-   * Handle manager assignment
-   */
   const handleAssignManager = async (e) => {
     e.preventDefault();
     setIsAssigning(true);
@@ -134,9 +116,6 @@ export function PropertyDetailPage() {
     }
   };
   
-  /**
-   * Handle manager removal
-   */
   const handleRemoveManager = async (userId) => {
     if (!window.confirm('Are you sure you want to remove this manager?')) {
       return;
@@ -149,10 +128,7 @@ export function PropertyDetailPage() {
       setActionError(err.response?.data?.message || 'Failed to remove manager');
     }
   };
-  
-  /**
-   * Get badge class based on role
-   */
+
   const getRoleBadgeClass = (role) => {
     switch (role) {
       case ROLES.SUPER_ADMIN:

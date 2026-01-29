@@ -1,20 +1,9 @@
-/**
- * Property Model
- * 
- * Represents a property in the system.
- * Each property has exactly one owner (User reference).
- * 
- * Note: Manager assignments are handled through the PropertyUser model,
- * which allows for many-to-many relationships between users and properties.
- */
-
 import mongoose, { Document, Schema, Types } from 'mongoose';
 
-// Interface for Property document
 export interface IProperty {
   name: string;
   address: string;
-  owner: Types.ObjectId; // Reference to User who owns this property
+  owner: Types.ObjectId;
   description?: string;
   amenities?: string[];
   createdAt: Date;

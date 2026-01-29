@@ -1,33 +1,12 @@
-/**
- * Property Controller
- * 
- * Handles CRUD operations for properties.
- * 
- * IMPORTANT: All authorization is handled by middleware.
- * Controllers should NOT contain any authorization logic.
- * By the time a request reaches the controller, it's already authorized.
- */
-
 import { Request, Response } from 'express';
-import { Types } from 'mongoose';
 import { Property, PropertyUser, User, PROPERTY_ROLES } from '../models';
 import { ROLES } from '../permissions';
 
-/**
- * Create Property
- * 
- * POST /api/properties
- * Body: { name, address, description?, amenities? }
- * 
- * Creates a new property with the current user as owner.
- * Middleware: requireAuth, requirePermission(PROPERTY_CREATE)
- */
 export async function createProperty(req: Request, res: Response): Promise<void> {
   try {
     const { name, address, description, amenities } = req.body;
-    const user = req.user!; // Safe because requireAuth middleware ran
+    const user = req.user!;
     
-    // Validate input
     if (!name || !address) {
       res.status(400).json({
         success: false,
@@ -36,7 +15,6 @@ export async function createProperty(req: Request, res: Response): Promise<void>
       return;
     }
     
-    // Create the property
     const property = await Property.create({
       name,
       address,
@@ -45,7 +23,6 @@ export async function createProperty(req: Request, res: Response): Promise<void>
       owner: user._id,
     });
     
-    // Create PropertyUser relationship (owner)
     await PropertyUser.create({
       user: user._id,
       property: property._id,
@@ -66,24 +43,12 @@ export async function createProperty(req: Request, res: Response): Promise<void>
   }
 }
 
-/**
- * Get All Properties (for current user)
- * 
- * GET /api/properties
- * 
- * Returns properties the user has access to.
- * - Super Admin: All properties
- * - Others: Only properties they're assigned to
- * 
- * Middleware: requireAuth
- */
 export async function getProperties(req: Request, res: Response): Promise<void> {
   try {
     const user = req.user!;
     
     let properties;
     
-    // Super Admin can see all properties
     if (user.role === ROLES.SUPER_ADMIN) {
       properties = await Property.find()
         .populate('owner', 'name email')
@@ -115,14 +80,6 @@ export async function getProperties(req: Request, res: Response): Promise<void> 
   }
 }
 
-/**
- * Get Single Property
- * 
- * GET /api/properties/:id
- * 
- * Returns a specific property by ID.
- * Middleware: requireAuth, requirePermission(PROPERTY_VIEW), requirePropertyAccess
- */
 export async function getProperty(req: Request, res: Response): Promise<void> {
   try {
     const { id } = req.params;
@@ -161,15 +118,6 @@ export async function getProperty(req: Request, res: Response): Promise<void> {
   }
 }
 
-/**
- * Update Property
- * 
- * PUT /api/properties/:id
- * Body: { name?, address?, description? }
- * 
- * Updates a property's details.
- * Middleware: requireAuth, requirePermission(PROPERTY_UPDATE), requirePropertyAccess
- */
 export async function updateProperty(req: Request, res: Response): Promise<void> {
   try {
     const { id } = req.params;
@@ -185,7 +133,6 @@ export async function updateProperty(req: Request, res: Response): Promise<void>
       return;
     }
     
-    // Update fields if provided
     if (name) property.name = name;
     if (address) property.address = address;
     if (description !== undefined) property.description = description;
@@ -206,14 +153,6 @@ export async function updateProperty(req: Request, res: Response): Promise<void>
   }
 }
 
-/**
- * Delete Property
- * 
- * DELETE /api/properties/:id
- * 
- * Deletes a property and all associated PropertyUser records.
- * Middleware: requireAuth, requirePermission(PROPERTY_DELETE), requirePropertyOwner
- */
 export async function deleteProperty(req: Request, res: Response): Promise<void> {
   try {
     const { id } = req.params;
@@ -228,10 +167,8 @@ export async function deleteProperty(req: Request, res: Response): Promise<void>
       return;
     }
     
-    // Delete all PropertyUser records for this property
     await PropertyUser.deleteMany({ property: id });
     
-    // Delete the property
     await Property.findByIdAndDelete(id);
     
     res.status(200).json({
@@ -247,23 +184,11 @@ export async function deleteProperty(req: Request, res: Response): Promise<void>
   }
 }
 
-/**
- * Assign Manager to Property
- * 
- * POST /api/properties/:id/assign-manager
- * Body: { name, email, mobile, password? }
- * 
- * Assigns a manager to a property. If the user doesn't exist, creates them first.
- * Only property owners (or Super Admin) can assign managers.
- * 
- * Middleware: requireAuth, requirePropertyOwner
- */
 export async function assignManager(req: Request, res: Response): Promise<void> {
   try {
     const { id: propertyId } = req.params;
     const { name, email, mobile, password } = req.body;
     
-    // Validate required input
     if (!name || !email) {
       res.status(400).json({
         success: false,
@@ -272,7 +197,6 @@ export async function assignManager(req: Request, res: Response): Promise<void> 
       return;
     }
     
-    // Check if property exists
     const property = await Property.findById(propertyId);
     
     if (!property) {
@@ -283,13 +207,10 @@ export async function assignManager(req: Request, res: Response): Promise<void> 
       return;
     }
     
-    // Check if user already exists by email
     let userToAssign = await User.findOne({ email: email.toLowerCase() });
     let isNewUser = false;
     
     if (!userToAssign) {
-      // Create new manager user
-      // Generate a default password if not provided
       const defaultPassword = password || 'manager123';
       
       userToAssign = await User.create({
@@ -301,14 +222,12 @@ export async function assignManager(req: Request, res: Response): Promise<void> 
       });
       isNewUser = true;
     } else {
-      // Update existing user's mobile if provided and different
       if (mobile && userToAssign.mobile !== mobile) {
         userToAssign.mobile = mobile;
         await userToAssign.save();
       }
     }
     
-    // Check if user is already assigned to this property
     const existingAssignment = await PropertyUser.findOne({
       user: userToAssign._id,
       property: propertyId,
@@ -322,7 +241,6 @@ export async function assignManager(req: Request, res: Response): Promise<void> 
       return;
     }
     
-    // Create the assignment
     const assignment = await PropertyUser.create({
       user: userToAssign._id,
       property: propertyId,
@@ -351,7 +269,6 @@ export async function assignManager(req: Request, res: Response): Promise<void> 
   } catch (error: any) {
     console.error('Assign manager error:', error);
     
-    // Handle duplicate email error
     if (error.code === 11000) {
       res.status(409).json({
         success: false,
@@ -367,16 +284,6 @@ export async function assignManager(req: Request, res: Response): Promise<void> 
   }
 }
 
-/**
- * Remove Manager from Property
- * 
- * DELETE /api/properties/:id/managers/:userId
- * 
- * Removes a manager from a property.
- * Only property owners (or Super Admin) can remove managers.
- * 
- * Middleware: requireAuth, requirePropertyOwner
- */
 export async function removeManager(req: Request, res: Response): Promise<void> {
   try {
     const { id: propertyId, userId } = req.params;
